@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Tested against Hono 5 (`hono` dev dependency `^5.0.0`, `@hono/node-server` `^2.1.11`); `engines.node` is `>=22.12`.
+
 ## 0.1.0-alpha.1
 
 - **Fix:** a Worker that imports `@ghuri/tasks` did not start on Cloudflare: the `immediate`, `dummy` and
