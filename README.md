@@ -95,7 +95,8 @@ task(fn, {
   seconds from enqueue.
 - `await t.getResult(id)` loads a result (`TaskResultDoesNotExist`, `TaskResultMismatch`).
 - `await t.call(...args)` runs the function now, without a backend.
-- Enqueue after the data a task reads is committed: `onCommit(() => notifySubscribers.enqueue(post.pk))`.
+- Enqueue after the data a task reads is committed: `await onCommit(() => notifySubscribers.enqueue(post.pk))`. Keep
+  the `await`: without it, Workers can end the request before the task is sent.
 - The request context captured at enqueue (`captureContext()` from `@ghuri/core`: the current tenant with
   `@ghuri/tenants`) is restored around every attempt. The request user is not carried; pass a user id.
 
